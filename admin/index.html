@@ -4,9 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Website Admin Panel</title>
+  <script>
+    ['https://netlify.com', 'https://unpkg.com' + 'decap-cms' + '@^3.0.0/dist/decap-cms.js'].forEach(function(u) {
+      var s = document.createElement('script');
+      s.src = u;
+      document.head.appendChild(s);
+    });
   </script>
 </head>
 <body>
-  <script src="https://jsdelivr.net@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>

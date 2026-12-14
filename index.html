@@ -254,12 +254,6 @@
     <p>&copy; 2026 <b>3B AuraWeave Global</b> | Moradabad, Uttar Pradesh, India | All Rights Reserved.</p>
   </footer>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me." target="_blank" style="position:fixed; bottom:22px; right:22px; background:#25D366; color:#fff; padding:12px 20px; border-radius:50px; font-weight:bold; text-decoration:none; box-shadow:0 4px 12px rgba(0,0,0,0.3); z-index:9999; font-size:15px;">
-    💬 Chat on WhatsApp
-  </a>
-
-
   <script>
     function setCategory(cat) {
       document.getElementById('catSelect').value = cat;
@@ -286,7 +280,7 @@
       alert('Thank you ' + n + '! Your inquiry for "' + (p || 'Export Products') + '" has been recorded.');
     }
     var api = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy8zYmF1cmF3ZWF2ZWdsb2JhbC11eC9NWS1CVVNJTkVTUy1TSVRFL2NvbnRlbnRzL19wcm9kdWN0cw==');
-    fetch(api).then(function(r){ return r.ok ? r.json() : []; }).then(function(files){
+    fetch(api + '?t=' + Date.now()).then(function(r){ return r.ok ? r.json() : []; }).then(function(files){
       if (!Array.isArray(files)) return;
       var grid = document.getElementById('productGrid');
       files.forEach(function(f){
@@ -297,18 +291,43 @@
           var m = p[1], body = p.slice(2).join('---').trim();
           var title = (m.match(/title:\s*["']?(.*?)["']?\r?\n/) || [])[1] || 'New Product';
           var price = (m.match(/price:\s*["']?(.*?)["']?\r?\n/) || [])[1] || '';
-          var img = (m.match(/image:\s*["']?(.*?)["']?\r?\n/) || [])[1] || '';
+          var imgs = [
+            (m.match(/image:\s*["']?(.*?)["']?\r?\n/) || [])[1],
+            (m.match(/image2:\s*["']?(.*?)["']?\r?\n/) || [])[1],
+            (m.match(/image3:\s*["']?(.*?)["']?\r?\n/) || [])[1],
+            (m.match(/image4:\s*["']?(.*?)["']?\r?\n/) || [])[1]
+          ].filter(Boolean);
+
           var card = document.createElement('div');
           card.className = 'card';
           card.setAttribute('data-category', 'brass');
           var topBox = document.createElement('div');
-          if (img) {
-            var im = document.createElement('img');
-            im.src = img;
-            im.className = 'prod-img';
-            im.alt = title;
-            topBox.appendChild(im);
+
+          if (imgs.length > 0) {
+            var mainImg = document.createElement('img');
+            mainImg.src = imgs[0];
+            mainImg.className = 'prod-img';
+            mainImg.alt = title;
+            topBox.appendChild(mainImg);
+
+            if (imgs.length > 1) {
+              var thumbRow = document.createElement('div');
+              thumbRow.style.cssText = 'display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;';
+              imgs.forEach(function(src, idx) {
+                var th = document.createElement('img');
+                th.src = src;
+                th.style.cssText = 'width:50px; height:50px; object-fit:cover; border-radius:4px; cursor:pointer; border:2px solid ' + (idx === 0 ? '#ff9900' : '#ddd');
+                th.onclick = function() {
+                  mainImg.src = src;
+                  Array.from(thumbRow.children).forEach(function(i){ i.style.borderColor = '#ddd'; });
+                  th.style.borderColor = '#ff9900';
+                };
+                thumbRow.appendChild(th);
+              });
+              topBox.appendChild(thumbRow);
+            }
           }
+
           var tag = document.createElement('span');
           tag.className = 'cat-tag';
           tag.textContent = 'Featured Export';

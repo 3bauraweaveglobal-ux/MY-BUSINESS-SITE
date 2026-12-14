@@ -4,11 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3B AuraWeave Global | Handcrafted Decor, Spices & Agro Export</title>
-  <script>
-    var s = document.createElement('script');
-    s.src = atob('aHR0cHM6Ly9pZGVudGl0eS5uZXRsaWZ5LmNvbS92MS9uZXRsaWZ5LWlkZW50aXR5LXdpZGdldC5qcw==');
-    document.head.appendChild(s);
+      var api = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy8zYmF1cmF3ZWF2ZWdsb2JhbC11eC9NWS1CVVNJTkVTUy1TSVRFL2NvbnRlbnRzL19wcm9kdWN0cw==');
+    fetch(api).then(function(r){ return r.ok ? r.json() : []; }).then(function(files){
+      if (!Array.isArray(files)) return;
+      var grid = document.getElementById('productGrid');
+      files.forEach(function(f){
+        if (!f.name.endsWith('.md')) return;
+        fetch(f.download_url).then(function(r){ return r.text(); }).then(function(md){
+          var p = md.split('---');
+          if (p.length < 3) return;
+          var m = p[1], body = p.slice(2).join('---').trim();
+          var title = (m.match(/title:\s*["']?(.*?)["']?\r?\n/) || [])[1] || 'New Product';
+          var price = (m.match(/price:\s*["']?(.*?)["']?\r?\n/) || [])[1] || '';
+          var imgs = [
+            (m.match(/image:\s*["']?(.*?)["']?\r?\n/) || [])[1],
+            (m.match(/image2:\s*["']?(.*?)["']?\r?\n/) || [])[1],
+            (m.match(/image3:\s*["']?(.*?)["']?\r?\n/) || [])[1],
+            (m.match(/image4:\s*["']?(.*?)["']?\r?\n/) || [])[1]
+          ].filter(Boolean);
+
+          var card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-category', 'brass');
+          var topBox = document.createElement('div');
+
+          if (imgs.length > 0) {
+            var mainImg = document.createElement('img');
+            mainImg.src = imgs[0];
+            mainImg.className = 'prod-img';
+            mainImg.alt = title;
+            topBox.appendChild(mainImg);
+
+            if (imgs.length > 1) {
+              var thumbRow = document.createElement('div');
+              thumbRow.className = 'thumb-row';
+              imgs.forEach(function(src, idx) {
+                var th = document.createElement('img');
+                th.src = src;
+                if (idx === 0) th.className = 'active';
+                th.onclick = function() {
+                  mainImg.src = src;
+                  thumbRow.querySelectorAll('img').forEach(function(i){ i.classList.remove('active'); });
+                  th.classList.add('active');
+                };
+                thumbRow.appendChild(th);
+              });
+              topBox.appendChild(thumbRow);
+            }
+          }
+
+          var tag = document.createElement('span');
+          tag.className = 'cat-tag';
+          tag.textContent = 'Featured Export';
+          var h3 = document.createElement('h3');
+          h3.textContent = title;
+          topBox.appendChild(tag);
+          topBox.appendChild(h3);
+          if (price && price !== '00' && price !== '0') {
+            var pr = document.createElement('div');
+            pr.className = 'price-tag';
+            pr.textContent = price;
+            topBox.appendChild(pr);
+          }
+          var desc = document.createElement('p');
+          desc.textContent = body;
+          topBox.appendChild(desc);
+          var btn = document.createElement('button');
+          btn.textContent = 'Send Bulk Inquiry';
+          btn.onclick = function(){ inquireProduct(title); };
+          card.appendChild(topBox);
+          card.appendChild(btn);
+          grid.prepend(card);
+        });
+      });
+    });
   </script>
+</body>
+</html>
+
+      .thumb-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .thumb-row img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 2px solid #ddd; cursor: pointer; }
+    .thumb-row img:hover, .thumb-row img.active { border-color: #ff9900; }
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background-color: #eaeded; color: #0f1111; }

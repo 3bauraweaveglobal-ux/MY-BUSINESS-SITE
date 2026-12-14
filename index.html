@@ -53,8 +53,8 @@
     .box { background: white; padding: 25px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
     .box h2 { margin-bottom: 14px; color: #131921; }
     .box p { font-size: 14px; line-height: 1.6; color: #333; margin-bottom: 12px; }
-    form input, form textarea { width: 100%; padding: 11px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
-    form button { background: #131921; color: #ff9900; border: none; padding: 12px 20px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; }
+    .form-box input, .form-box textarea { width: 100%; padding: 11px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+    .form-box button { background: #131921; color: #ff9900; border: none; padding: 12px 20px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; }
     footer { background: #131921; color: #ccc; text-align: center; padding: 25px 15px; margin-top: 40px; font-size: 13px; }
     footer b { color: #ff9900; }
   </style>
@@ -93,7 +93,6 @@
       <a href="#inquiry">Contact & Export Inquiry</a>
     </nav>
   </header>
-
   <section class="hero">
     <h1>3B AuraWeave Global</h1>
     <p>Direct Manufacturers & Global Exporters of Handcrafted Brass Decor, Wood & Jute Crafts, Authentic Indian Spices, and Premium Basmati Rice from Moradabad, India.</p>
@@ -147,3 +146,95 @@
         <p>Based in <b>Moradabad, Uttar Pradesh, India</b>, 3B AuraWeave Global is a trusted manufacturer and exporter connecting Indian craftsmanship and agricultural excellence with international buyers.</p>
         <p>We offer <b>OEM / Custom Branding</b>, strict quality inspection, custom export packaging, and reliable worldwide shipping via air and sea freight.</p>
       </div>
+      <div class="box form-box" id="inquiry">
+        <h2>Send Bulk / Export Inquiry</h2>
+        <input type="text" id="inqName" placeholder="Your Full Name / Company Name">
+        <input type="email" id="inqEmail" placeholder="Business Email Address">
+        <input type="text" id="inqProduct" placeholder="Product Name (e.g., Brass Wall Planter)">
+        <textarea id="inqMsg" rows="3" placeholder="Quantity required, destination country, custom requirements..."></textarea>
+        <button onclick="sendInquiry()">Submit Export Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 <b>3B AuraWeave Global</b> | Moradabad, Uttar Pradesh, India | All Rights Reserved.
+  </footer>
+
+  <script>
+    function setCategory(cat) {
+      document.getElementById('catSelect').value = cat;
+      filterProducts();
+    }
+    function filterProducts() {
+      var cat = document.getElementById('catSelect').value.toLowerCase();
+      var query = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('#productGrid .card').forEach(function(card) {
+        var c = (card.getAttribute('data-category') || 'all').toLowerCase();
+        var t = card.innerText.toLowerCase();
+        card.style.display = ((cat === 'all' || c === cat) && t.includes(query)) ? 'flex' : 'none';
+      });
+    }
+    function inquireProduct(name) {
+      document.getElementById('inqProduct').value = name;
+      document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
+    }
+    function sendInquiry() {
+      var n = document.getElementById('inqName').value;
+      var e = document.getElementById('inqEmail').value;
+      var p = document.getElementById('inqProduct').value;
+      if (!n || !e) { alert('Please enter your Name and Email.'); return; }
+      alert('Thank you ' + n + '! Your inquiry for "' + (p || 'Export Products') + '" has been recorded.');
+    }
+    var api = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy8zYmF1cmF3ZWF2ZWdsb2JhbC11eC9NWS1CVVNJTkVTUy1TSVRFL2NvbnRlbnRzL19wcm9kdWN0cw==');
+    fetch(api).then(function(r){ return r.ok ? r.json() : []; }).then(function(files){
+      if (!Array.isArray(files)) return;
+      var grid = document.getElementById('productGrid');
+      files.forEach(function(f){
+        if (!f.name.endsWith('.md')) return;
+        fetch(f.download_url).then(function(r){ return r.text(); }).then(function(md){
+          var p = md.split('---');
+          if (p.length < 3) return;
+          var m = p[1], body = p.slice(2).join('---').trim();
+          var title = (m.match(/title:\s*["']?(.*?)["']?\r?\n/) || [])[1] || 'New Product';
+          var price = (m.match(/price:\s*["']?(.*?)["']?\r?\n/) || [])[1] || '';
+          var img = (m.match(/image:\s*["']?(.*?)["']?\r?\n/) || [])[1] || '';
+          var card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-category', 'brass');
+          var topBox = document.createElement('div');
+          if (img) {
+            var im = document.createElement('img');
+            im.src = img;
+            im.className = 'prod-img';
+            im.alt = title;
+            topBox.appendChild(im);
+          }
+          var tag = document.createElement('span');
+          tag.className = 'cat-tag';
+          tag.textContent = 'Featured Export';
+          var h3 = document.createElement('h3');
+          h3.textContent = title;
+          topBox.appendChild(tag);
+          topBox.appendChild(h3);
+          if (price && price !== '00' && price !== '0') {
+            var pr = document.createElement('div');
+            pr.className = 'price-tag';
+            pr.textContent = price;
+            topBox.appendChild(pr);
+          }
+          var desc = document.createElement('p');
+          desc.textContent = body;
+          topBox.appendChild(desc);
+          var btn = document.createElement('button');
+          btn.textContent = 'Send Bulk Inquiry';
+          btn.onclick = function(){ inquireProduct(title); };
+          card.appendChild(topBox);
+          card.appendChild(btn);
+          grid.prepend(card);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

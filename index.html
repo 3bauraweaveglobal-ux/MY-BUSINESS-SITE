@@ -4,88 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3B AuraWeave Global | Handcrafted Decor, Spices & Agro Export</title>
-      var api = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy8zYmF1cmF3ZWF2ZWdsb2JhbC11eC9NWS1CVVNJTkVTUy1TSVRFL2NvbnRlbnRzL19wcm9kdWN0cw==');
-    fetch(api).then(function(r){ return r.ok ? r.json() : []; }).then(function(files){
-      if (!Array.isArray(files)) return;
-      var grid = document.getElementById('productGrid');
-      files.forEach(function(f){
-        if (!f.name.endsWith('.md')) return;
-        fetch(f.download_url).then(function(r){ return r.text(); }).then(function(md){
-          var p = md.split('---');
-          if (p.length < 3) return;
-          var m = p[1], body = p.slice(2).join('---').trim();
-          var title = (m.match(/title:\s*["']?(.*?)["']?\r?\n/) || [])[1] || 'New Product';
-          var price = (m.match(/price:\s*["']?(.*?)["']?\r?\n/) || [])[1] || '';
-          var imgs = [
-            (m.match(/image:\s*["']?(.*?)["']?\r?\n/) || [])[1],
-            (m.match(/image2:\s*["']?(.*?)["']?\r?\n/) || [])[1],
-            (m.match(/image3:\s*["']?(.*?)["']?\r?\n/) || [])[1],
-            (m.match(/image4:\s*["']?(.*?)["']?\r?\n/) || [])[1]
-          ].filter(Boolean);
-
-          var card = document.createElement('div');
-          card.className = 'card';
-          card.setAttribute('data-category', 'brass');
-          var topBox = document.createElement('div');
-
-          if (imgs.length > 0) {
-            var mainImg = document.createElement('img');
-            mainImg.src = imgs[0];
-            mainImg.className = 'prod-img';
-            mainImg.alt = title;
-            topBox.appendChild(mainImg);
-
-            if (imgs.length > 1) {
-              var thumbRow = document.createElement('div');
-              thumbRow.className = 'thumb-row';
-              imgs.forEach(function(src, idx) {
-                var th = document.createElement('img');
-                th.src = src;
-                if (idx === 0) th.className = 'active';
-                th.onclick = function() {
-                  mainImg.src = src;
-                  thumbRow.querySelectorAll('img').forEach(function(i){ i.classList.remove('active'); });
-                  th.classList.add('active');
-                };
-                thumbRow.appendChild(th);
-              });
-              topBox.appendChild(thumbRow);
-            }
-          }
-
-          var tag = document.createElement('span');
-          tag.className = 'cat-tag';
-          tag.textContent = 'Featured Export';
-          var h3 = document.createElement('h3');
-          h3.textContent = title;
-          topBox.appendChild(tag);
-          topBox.appendChild(h3);
-          if (price && price !== '00' && price !== '0') {
-            var pr = document.createElement('div');
-            pr.className = 'price-tag';
-            pr.textContent = price;
-            topBox.appendChild(pr);
-          }
-          var desc = document.createElement('p');
-          desc.textContent = body;
-          topBox.appendChild(desc);
-          var btn = document.createElement('button');
-          btn.textContent = 'Send Bulk Inquiry';
-          btn.onclick = function(){ inquireProduct(title); };
-          card.appendChild(topBox);
-          card.appendChild(btn);
-          grid.prepend(card);
-        });
-      });
-    });
+  <script>
+    var s = document.createElement('script');
+    s.src = atob('aHR0cHM6Ly9pZGVudGl0eS5uZXRsaWZ5LmNvbS92MS9uZXRsaWZ5LWlkZW50aXR5LXdpZGdldC5qcw==');
+    document.head.appendChild(s);
   </script>
-</body>
-</html>
-
-      .thumb-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .thumb-row img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 2px solid #ddd; cursor: pointer; }
-    .thumb-row img:hover, .thumb-row img.active { border-color: #ff9900; }
-
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background-color: #eaeded; color: #0f1111; }
@@ -218,20 +141,11 @@
     </div>
 
     <div class="two-col">
-           <div class="box" id="about">
+      <div class="box" id="about">
         <h2>About 3B AuraWeave Global</h2>
-        <p>Based in <b>162 Sambhal Road Dingarpur Near Waris Advocate Behind Madina Masjid Moradabad, Uttar Pradesh,244301 India</b>, 3B AuraWeave Global is a verified manufacturer and global exporter connecting authentic Indian craftsmanship and agricultural excellence with international buyers.</p>
-        <p><b>Why Global Buyers Trust Us:</b><br>
-        ✔ 100% Export-Grade Quality Inspection<br>
-        ✔ Custom OEM Branding & Private Label Packaging<br>
-        ✔ Flexible MOQ & Worldwide Air / Sea Freight (FOB / CIF)<br>
-        ✔ Registered Indian Exporter (IEC, GST & MSME Verified)</p>
-        <p style="margin-top:12px;">
-          <b>Direct Email:</b> <a href="mailto:3bauraweaveglobal@gmail.com" style="color:#007185; font-weight:bold;">3bauraweaveglobal@gmail.com</a><br>
-          <b>WhatsApp / Call:</b> <a href="https://wa.me" target="_blank" style="color:#25D366; font-weight:bold;">+91 9759332716</a>
-        </p>
+        <p>Based in <b>Moradabad, Uttar Pradesh, India</b>, 3B AuraWeave Global is a trusted manufacturer and exporter connecting Indian craftsmanship and agricultural excellence with international buyers.</p>
+        <p>We offer <b>OEM / Custom Branding</b>, strict quality inspection, custom export packaging, and reliable worldwide shipping via air and sea freight.</p>
       </div>
-
       <div class="box form-box" id="inquiry">
         <h2>Send Bulk / Export Inquiry</h2>
         <input type="text" id="inqName" placeholder="Your Full Name / Company Name">
@@ -243,15 +157,8 @@
     </div>
   </div>
 
-   <footer>
-    <div style="margin-bottom: 14px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-      <a href="https://wa.me." target="_blank" style="background:#25D366; color:#fff; padding:8px 16px; border-radius:4px; text-decoration:none; font-weight:bold;">WhatsApp Us</a>
-      <a href="mailto:3bauraweaveglobal@gmail.com" style="background:#ff9900; color:#131921; padding:8px 16px; border-radius:4px; text-decoration:none; font-weight:bold;">Email Us</a>
-      <a href="https://instagram.com" target="_blank" style="background:#E1306C; color:#fff; padding:8px 16px; border-radius:4px; text-decoration:none; font-weight:bold;">Instagram</a>
-      <a href="https://linkedin.com" target="_blank" style="background:#0077B5; color:#fff; padding:8px 16px; border-radius:4px; text-decoration:none; font-weight:bold;">LinkedIn</a>
-      <a href="https://facebook.com" target="_blank" style="background:#1877F2; color:#fff; padding:8px 16px; border-radius:4px; text-decoration:none; font-weight:bold;">Facebook</a>
-    </div>
-    <p>&copy; 2026 <b>3B AuraWeave Global</b> | Moradabad, Uttar Pradesh, India | All Rights Reserved.</p>
+  <footer>
+    &copy; 2026 <b>3B AuraWeave Global</b> | Moradabad, Uttar Pradesh, India | All Rights Reserved.
   </footer>
 
   <script>

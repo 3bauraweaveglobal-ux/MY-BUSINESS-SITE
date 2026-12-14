@@ -4,6 +4,7 @@ backend:
 
 media_folder: "images"
 public_folder: "/images"
+publish_mode: simple
 
 collections:
   - name: "products"
@@ -13,8 +14,9 @@ collections:
     slug: "{{slug}}"
     fields:
       - {label: "Product Name", name: "title", widget: "string"}
-      - {label: "Price", name: "price", widget: "string"}
-      - {label: "Product Photo", name: "image", widget: "image"}
+      - {label: "Price", name: "price", widget: "string", required: false}
+      - {label: "Main Photo (Angle 1)", name: "image", widget: "image"}
+      - {label: "Photo 2 (Angle 2)", name: "image2", widget: "image", required: false}
+      - {label: "Photo 3 (Angle 3)", name: "image3", widget: "image", required: false}
+      - {label: "Photo 4 (Angle 4)", name: "image4", widget: "image", required: false}
       - {label: "Description", name: "body", widget: "markdown"}
-publish_mode: simple
-

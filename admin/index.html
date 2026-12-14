@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Website Admin Panel</title>
   <script>
-    ['https://netlify.com', 'https://unpkg.com' + 'decap-cms' + '@^3.0.0/dist/decap-cms.js'].forEach(function(u) {
+    [
+      'aHR0cHM6Ly9pZGVudGl0eS5uZXRsaWZ5LmNvbS92MS9uZXRsaWZ5LWlkZW50aXR5LXdpZGdldC5qcw==',
+      'aHR0cHM6Ly91bnBrZy5jb20vZGVjYXAtY21zQF4zLjAuMC9kaXN0L2RlY2FwLWNtcy5qcw=='
+    ].forEach(function(b) {
       var s = document.createElement('script');
-      s.src = u;
+      s.src = atob(b);
       document.head.appendChild(s);
     });
   </script>

@@ -4,103 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>3B AuraWeave Global | Handcrafted Decor, Spices & Agro Export</title>
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-
+  <script>
+    var s = document.createElement('script');
+    s.src = atob('aHR0cHM6Ly9pZGVudGl0eS5uZXRsaWZ5LmNvbS92MS9uZXRsaWZ5LWlkZW50aXR5LXdpZGdldC5qcw==');
+    document.head.appendChild(s);
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background-color: #eaeded; color: #0f1111; }
-
-    /* AMAZON STYLE NAVBAR */
     header { position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
-    .amz-top {
-      background-color: #131921;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 20px;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-    .amz-logo { font-size: 22px; font-weight: bold; color: #ffffff; text-decoration: none; line-height: 1.1; }
+    .amz-top { background-color: #131921; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; gap: 15px; flex-wrap: wrap; }
+    .amz-logo { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: bold; color: #fff; text-decoration: none; line-height: 1.1; }
+    .amz-logo img { height: 42px; width: auto; border-radius: 4px; display: none; }
     .amz-logo span { color: #ff9900; font-size: 12px; display: block; letter-spacing: 1px; }
-    .amz-loc { font-size: 12px; color: #cccccc; }
-    .amz-loc b { font-size: 13px; color: #ffffff; display: block; }
-
+    .amz-loc { font-size: 12px; color: #ccc; }
+    .amz-loc b { font-size: 13px; color: #fff; display: block; }
     .amz-search { display: flex; flex: 1; min-width: 260px; max-width: 720px; height: 40px; }
     .amz-search select { background: #e6e6e6; border: none; padding: 0 10px; border-radius: 4px 0 0 4px; font-size: 12px; color: #333; cursor: pointer; }
     .amz-search input { width: 100%; border: none; padding: 0 12px; font-size: 14px; outline: none; }
     .amz-search button { background: #febd69; border: none; padding: 0 18px; border-radius: 0 4px 4px 0; cursor: pointer; font-size: 15px; font-weight: bold; color: #111; }
-    .amz-search button:hover { background: #f3a847; }
-
     .amz-right { display: flex; gap: 18px; align-items: center; }
-    .amz-right a { color: #ffffff; text-decoration: none; font-size: 12px; }
+    .amz-right a { color: #fff; text-decoration: none; font-size: 12px; }
     .amz-right a b { font-size: 13px; display: block; }
     .amz-inquiry-btn { background: #ff9900; color: #131921 !important; padding: 8px 14px; border-radius: 4px; font-weight: bold; font-size: 13px !important; }
-    .amz-inquiry-btn:hover { background: #f3a847; }
-
     .amz-sub { background-color: #232f3e; padding: 8px 20px; display: flex; gap: 18px; overflow-x: auto; }
-    .amz-sub a { color: #ffffff; text-decoration: none; font-size: 13px; white-space: nowrap; padding: 4px 8px; border: 1px solid transparent; cursor: pointer; }
-    .amz-sub a:hover { border: 1px solid #ffffff; border-radius: 2px; }
-
-    /* HERO BANNER */
-    .hero { background: linear-gradient(135deg, #1f3a52 0%, #2c5364 100%); color: white; text-align: center; padding: 60px 20px; }
+    .amz-sub a { color: #fff; text-decoration: none; font-size: 13px; white-space: nowrap; padding: 4px 8px; cursor: pointer; }
+    .amz-sub a:hover { border: 1px solid #fff; border-radius: 2px; }
+    .hero { background: linear-gradient(135deg, #1f3a52 0%, #2c5364 100%); color: white; text-align: center; padding: 55px 20px; }
     .hero h1 { font-size: 36px; margin-bottom: 12px; color: #ff9900; }
     .hero p { font-size: 16px; max-width: 760px; margin: 0 auto 24px; color: #f0f0f0; line-height: 1.5; }
     .hero-btn { background: #febd69; color: #111; padding: 12px 26px; text-decoration: none; font-weight: bold; border-radius: 4px; display: inline-block; font-size: 15px; }
-    .hero-btn:hover { background: #f3a847; }
-
-    /* PRODUCTS SECTION */
     .container { max-width: 1300px; margin: 30px auto; padding: 0 20px; }
     .section-title { font-size: 22px; margin-bottom: 20px; color: #131921; border-bottom: 3px solid #ff9900; display: inline-block; padding-bottom: 4px; }
     .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
     .card { background: white; padding: 18px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); display: flex; flex-direction: column; justify-content: space-between; }
-    .card-banner {
-      width: 100%;
-      height: 160px;
-      border-radius: 4px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 18px;
-      color: #fff;
-      text-align: center;
-      padding: 15px;
-    }
+    .card img.prod-img { width: 100%; height: 220px; object-fit: cover; border-radius: 4px; margin-bottom: 12px; background: #f7f7f7; }
+    .card-banner { width: 100%; height: 170px; border-radius: 4px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; color: #fff; text-align: center; padding: 15px; }
     .bg-brass { background: linear-gradient(135deg, #b8860b, #daa520); }
     .bg-basket { background: linear-gradient(135deg, #8b5a2b, #cd853f); }
     .bg-spices { background: linear-gradient(135deg, #b22222, #d2691e); }
     .bg-agro { background: linear-gradient(135deg, #2e8b57, #3cb371); }
-
     .card .cat-tag { font-size: 11px; color: #007185; font-weight: bold; text-transform: uppercase; }
-    .card h3 { font-size: 17px; margin: 6px 0; }
+    .card h3 { font-size: 17px; margin: 6px 0; color: #0f1111; }
+    .card .price-tag { font-size: 15px; font-weight: bold; color: #b12704; margin-bottom: 6px; }
     .card p { font-size: 13px; color: #555; margin-bottom: 14px; line-height: 1.4; }
     .card button { background: #ffd814; border: 1px solid #fcd200; padding: 10px; border-radius: 20px; cursor: pointer; font-weight: bold; width: 100%; font-size: 13px; }
-    .card button:hover { background: #f7ca00; }
-
-    /* ABOUT & INQUIRY FORM */
     .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 35px; }
     .box { background: white; padding: 25px; border-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
     .box h2 { margin-bottom: 14px; color: #131921; }
     .box p { font-size: 14px; line-height: 1.6; color: #333; margin-bottom: 12px; }
     form input, form textarea { width: 100%; padding: 11px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
     form button { background: #131921; color: #ff9900; border: none; padding: 12px 20px; font-size: 15px; font-weight: bold; border-radius: 4px; cursor: pointer; width: 100%; }
-    form button:hover { background: #232f3e; }
-
-    /* FOOTER */
-    footer { background: #131921; color: #cccccc; text-align: center; padding: 25px 15px; margin-top: 40px; font-size: 13px; }
+    footer { background: #131921; color: #ccc; text-align: center; padding: 25px 15px; margin-top: 40px; font-size: 13px; }
     footer b { color: #ff9900; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="amz-top">
-      <a href="#" class="amz-logo">3B AuraWeave<span>GLOBAL EXPORT</span></a>
+      <a href="#" class="amz-logo">
+        <img id="brandLogo" src="/images/logo.png" alt="Logo" onload="this.style.display='block'">
+        <div>3B AuraWeave<span>GLOBAL EXPORT</span></div>
+      </a>
       <div class="amz-loc">Exporting Worldwide from<b>Moradabad, India</b></div>
-      
       <div class="amz-search">
         <select id="catSelect" onchange="filterProducts()">
           <option value="all">All Categories</option>
@@ -109,16 +75,14 @@
           <option value="spices">Spices & Rice</option>
           <option value="agro">Organic Agro</option>
         </select>
-        <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="Search Brass Decor, Jute Baskets, Basmati Rice, Spices...">
+        <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="Search Brass Decor, Wall Planters, Spices...">
         <button onclick="filterProducts()">Search</button>
       </div>
-
       <div class="amz-right">
         <a href="#about">Custom Design<b>OEM / Bulk Orders</b></a>
         <a href="#inquiry" class="amz-inquiry-btn">Bulk Inquiry</a>
       </div>
     </div>
-
     <nav class="amz-sub">
       <a onclick="setCategory('all')">All Products</a>
       <a onclick="setCategory('brass')">Handcrafted Brass Decor</a>
@@ -139,7 +103,6 @@
   <div class="container">
     <h2 class="section-title">Our Export Product Range</h2>
     <div class="product-grid" id="productGrid">
-      
       <div class="card" data-category="brass">
         <div>
           <div class="card-banner bg-brass">Handcrafted Brass Decor</div>
@@ -149,102 +112,38 @@
         </div>
         <button onclick="inquireProduct('Handcrafted Brass Decor')">Send Bulk Inquiry</button>
       </div>
-
       <div class="card" data-category="basket">
         <div>
           <div class="card-banner bg-basket">Basket & Wall Decor</div>
           <span class="cat-tag">Basket & Wall Decor</span>
-          <h3>Handcrafted Basket & Wall Decor</h3>
-          <p>Eco-friendly woven jute, seagrass, and wooden wall hangings designed for global retail stores.</p>
+          <h3>Woven Jute Baskets & Metal Wall Art</h3>
+          <p>Eco-friendly handwoven storage baskets, planters, and modern metallic wall hangings for global retail.</p>
         </div>
-        <button onclick="inquireProduct('Handcrafted Basket & Wall Decor')">Send Bulk Inquiry</button>
+        <button onclick="inquireProduct('Basket & Wall Decor')">Send Bulk Inquiry</button>
       </div>
-
       <div class="card" data-category="spices">
         <div>
-          <div class="card-banner bg-spices">Indian Spices & Basmati Rice</div>
+          <div class="card-banner bg-spices">Spices & Basmati Rice</div>
           <span class="cat-tag">Spices & Rice</span>
-          <h3>Indian Spices & Basmati Rice</h3>
-          <p>Export-grade aromatic Basmati rice, turmeric, cumin, and whole Indian spices with custom packaging.</p>
+          <h3>Authentic Indian Spices & Basmati Rice</h3>
+          <p>Export-grade whole and ground spices, turmeric, cumin, and aged long-grain aromatic Basmati rice.</p>
         </div>
         <button onclick="inquireProduct('Indian Spices & Basmati Rice')">Send Bulk Inquiry</button>
       </div>
-
       <div class="card" data-category="agro">
         <div>
           <div class="card-banner bg-agro">Organic Agro Products</div>
           <span class="cat-tag">Organic Agro</span>
-          <h3>Organic Agro Products</h3>
-          <p>Farm-fresh, chemical-free grains, pulses, and natural agricultural commodities sourced directly from India.</p>
+          <h3>Certified Organic Agro Commodities</h3>
+          <p>Farm-fresh pulses, millets, herbal powders, and sustainable agricultural exports packed to international standards.</p>
         </div>
         <button onclick="inquireProduct('Organic Agro Products')">Send Bulk Inquiry</button>
       </div>
-
     </div>
 
     <div class="two-col">
       <div class="box" id="about">
         <h2>About 3B AuraWeave Global</h2>
-        <p>Based in <b>Moradabad, Uttar Pradesh, India</b> (the Brass City of India), <b>3B AuraWeave Global</b> connects authentic Indian craftsmanship and agricultural richness with international buyers.</p>
-        <p><b>Why Partner With Us?</b><br>
-        - Custom OEM Design & Private Labeling<br>
-        - Strict Export Quality Control & Safe Packaging<br>
-        - Worldwide Air & Sea Freight Support<br>
-        - Competitive Direct-Manufacturer Pricing</p>
+        <p>Based in <b>Moradabad, Uttar Pradesh, India</b>, 3B AuraWeave Global is a trusted manufacturer and exporter connecting Indian craftsmanship and agricultural excellence with international buyers.</p>
+        <p>We offer <b>OEM / Custom Branding</b>, strict quality inspection, custom export packaging, and reliable worldwide shipping via air and sea freight.</p>
       </div>
-
-      <div class="box" id="inquiry">
-        <h2>Bulk / Export Inquiry Form</h2>
-        <form onsubmit="submitForm(event)">
-          <input type="text" placeholder="Your Full Name / Company Name" required>
-          <input type="email" placeholder="Business Email Address" required>
-          <input type="text" placeholder="Country & WhatsApp / Phone Number" required>
-          <input type="text" id="productField" placeholder="Product Category (e.g. Brass Decor, Spices)" required>
-          <textarea rows="3" placeholder="Required Quantity, Custom Design details, or Message..."></textarea>
-          <button type="submit">Submit Export Inquiry</button>
-        </form>
-        <p id="formStatus" style="color: green; font-weight: bold; margin-top: 10px; display: none;"></p>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    &copy; 2026 <b>3B AuraWeave Global</b> | Moradabad, Uttar Pradesh, India | All Rights Reserved.
-  </footer>
-
-  <script>
-    function setCategory(cat) {
-      document.getElementById('catSelect').value = cat;
-      filterProducts();
-    }
-
-    function filterProducts() {
-      var selectedCat = document.getElementById('catSelect').value;
-      var searchText = document.getElementById('searchInput').value.toLowerCase();
-      var cards = document.querySelectorAll('.card');
-
-      cards.forEach(function(card) {
-        var cardCat = card.getAttribute('data-category');
-        var cardText = card.innerText.toLowerCase();
-        var matchesCat = (selectedCat === 'all' || cardCat === selectedCat);
-        var matchesSearch = cardText.includes(searchText);
-        card.style.display = (matchesCat && matchesSearch) ? 'flex' : 'none';
-      });
-    }
-
-    function inquireProduct(productName) {
-      document.getElementById('productField').value = productName;
-      document.getElementById('inquiry').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function submitForm(e) {
-      e.preventDefault();
-      var status = document.getElementById('formStatus');
-      status.style.display = 'block';
-      status.innerText = "Thank you! Your inquiry has been recorded. Our export team will contact you shortly.";
-      e.target.reset();
-    }
-  </script>
-
-</body>
-</html>

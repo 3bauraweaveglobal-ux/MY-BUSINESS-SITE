@@ -2,7 +2,10 @@
 title: "Handcrafted Rectangular Golden Ginkgo Leaf Metal Wall Planter with Glass
   Vase "
 price: "00"
-image: /images/image_ca39d0f8.jpg
+image: /images/image_75cc9e7.jpg
+image2: /images/image_50bd74cd.jpg
+image3: /images/image_78c1b557.jpg
+image4: /images/image_e0a16957.jpg
 ---
 **Add vertical elegance to modern interiors with this rectangular gold-finished metal wall frame, adorned with three textured ginkgo leaves and a removable clear borosilicate glass tube for hydroponic plants, fresh stems, or dried florals. Handcrafted by skilled artisans in Moradabad, India.**
 
